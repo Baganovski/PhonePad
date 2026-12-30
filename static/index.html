@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="theme-color" content="#000000" />
+  <title>PhonePad</title>
+  <link rel="icon" href="/favicon-32.png?v=icon13" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-48.png?v=icon13" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon.ico?v=icon13" sizes="any" />
+  <link rel="apple-touch-icon" href="/icon.png?v=icon13" />
+  <link rel="stylesheet" href="/style.css?v=keepkb6" />
+</head>
+<body>
+  <section id="pinScreen" class="screen">
+    <div class="pin-card">
+      <p class="eyebrow">PhonePad</p>
+      <h1>Enter the PIN on the TV</h1>
+      <p class="lede">This phone will control the laptop mouse and keyboard.</p>
+      <form id="pinForm">
+        <input id="pinInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="0000" />
+        <button type="submit">Connect</button>
+      </form>
+      <p id="pinError" class="error" hidden></p>
+    </div>
+  </section>
+
+  <section id="padScreen" class="screen keyboard-open" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img class="app-icon" src="/icon.png?v=icon13" alt="PhonePad" width="36" height="36" />
+        <span id="statusLabel" hidden>Connected</span>
+      </div>
+      <label class="sens">
+        Speed
+        <input id="sensInput" type="range" min="1" max="4" step="1" value="3" list="speedTicks" aria-valuetext="Fast" />
+        <span id="speedLabel">Fast</span>
+      </label>
+      <datalist id="speedTicks">
+        <option value="1"></option>
+        <option value="2"></option>
+        <option value="3"></option>
+        <option value="4"></option>
+      </datalist>
+    </header>
+
+    <div id="trackpad" class="trackpad" aria-label="Trackpad">
+      <p>
+        <span>Drag to move. Tap to click.</span>
+        <span>Two fingers to scroll or right-click.</span>
+        <span>Hold two fingers, then swipe.</span>
+        <span>Left goes back. Right goes forward.</span>
+      </p>
+      <div class="pad-actions">
+        <button id="undoBtn" class="pad-circle" type="button" tabindex="-1" aria-label="Undo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H12" />
+          </svg>
+        </button>
+        <button id="redoBtn" class="pad-circle" type="button" tabindex="-1" aria-label="Redo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 14l5-5-5-5" />
+            <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H12" />
+          </svg>
+        </button>
+      </div>
+      <div id="padScroll" class="pad-scroll" data-side="right">
+        <span id="padScrollSideBtn" class="pad-scroll-side" role="button" tabindex="-1" aria-label="Move scroll bar to the left">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 6 8 12l6 6" />
+          </svg>
+        </span>
+        <div id="padScrollTrack" class="pad-scroll-track" aria-label="Scroll"></div>
+      </div>
+    </div>
+
+    <div class="clickbar">
+      <button id="leftBtn" type="button">Left click</button>
+      <button id="rightBtn" type="button">Right click</button>
+    </div>
+
+    <div id="keyboardSheet" class="keyboard-sheet">
+      <div id="keysPage" class="key-page"></div>
+    </div>
+
+    <div class="compose-bar">
+      <textarea id="typeInput" rows="1" enterkeyhint="enter" autocomplete="on" autocapitalize="sentences" spellcheck="true" placeholder="Type or voice-type, then Send" aria-label="Message to send to the laptop"></textarea>
+      <button id="typeSendBtn" type="button" disabled>Send</button>
+    </div>
+  </section>
+
+  <script src="/app.js?v=keepkb6"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local shortcut layout saved by the laptop editor
+shortcuts.json
+shortcuts.json.*.tmp
+
+# Leftover local HTTPS certificates
+certs/
+
+# Test temp folders
+tests/_shortcut_tmp/
+tests/_edge_profile_isolated/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
