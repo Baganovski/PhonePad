@@ -24,6 +24,7 @@ from shortcuts import (
 )
 
 WINDOW_TITLE = "PhonePad"
+APP_VERSION = "1.0.0"
 APP_USER_MODEL_ID = "PhonePad.Laptop"
 BG = "#000000"
 TEXT = "#ffffff"
@@ -1160,15 +1161,24 @@ class HostWindow:
         self.url_label.grid(row=3, column=0, pady=(14, 0))
         self.url_font_size = 13
 
+        self.info_footer = tk.Frame(self.connect_page, bg=BG)
+        self.info_footer.grid(row=1, column=0, columnspan=2, pady=(0, 12))
+        self.info_version = tk.Label(
+            self.info_footer,
+            text=f"Version {APP_VERSION}",
+            bg=BG,
+            fg=MUTED,
+            font=("Segoe UI", 10),
+        )
+        self.info_version.pack(side="left")
         self.info_license = tk.Label(
-            self.connect_page,
+            self.info_footer,
             text="MIT License",
             bg=BG,
             fg=MUTED,
             font=("Segoe UI", 10),
-            justify="center",
         )
-        self.info_license.grid(row=1, column=0, columnspan=2, pady=(0, 12))
+        self.info_license.pack(side="left", padx=(32, 0))
 
         self.shortcuts_page = tk.Frame(self.root, bg=BG)
         self.shortcuts_page.grid(row=1, column=0, sticky="nsew")

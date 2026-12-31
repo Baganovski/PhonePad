@@ -12,7 +12,7 @@
   <link rel="icon" href="/favicon-48.png?v=icon13" type="image/png" sizes="48x48" />
   <link rel="icon" href="/favicon.ico?v=icon13" sizes="any" />
   <link rel="apple-touch-icon" href="/icon.png?v=icon13" />
-  <link rel="stylesheet" href="/style.css?v=keepkb6" />
+  <link rel="stylesheet" href="/style.css?v=keepkb8" />
 </head>
 <body>
   <section id="pinScreen" class="screen">
@@ -28,17 +28,30 @@
     </div>
   </section>
 
-  <section id="padScreen" class="screen keyboard-open" hidden>
+  <section id="padScreen" class="screen" hidden>
     <header class="topbar">
       <div class="brand">
         <img class="app-icon" src="/icon.png?v=icon13" alt="PhonePad" width="36" height="36" />
         <span id="statusLabel" hidden>Connected</span>
       </div>
-      <label class="sens">
-        Speed
-        <input id="sensInput" type="range" min="1" max="4" step="1" value="3" list="speedTicks" aria-valuetext="Fast" />
-        <span id="speedLabel">Fast</span>
-      </label>
+      <div class="topbar-controls">
+        <button id="layoutBtn" class="layout-btn" type="button" tabindex="-1" aria-pressed="false" aria-label="Show trackpad only">
+          <svg class="layout-icon-keys" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="10" rx="2" />
+            <rect x="3" y="16" width="5" height="4" rx="1" />
+            <rect x="9.5" y="16" width="5" height="4" rx="1" />
+            <rect x="16" y="16" width="5" height="4" rx="1" />
+          </svg>
+          <svg class="layout-icon-pad" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+          </svg>
+        </button>
+        <label class="sens">
+          Speed
+          <input id="sensInput" type="range" min="1" max="4" step="1" value="3" list="speedTicks" aria-valuetext="Fast" />
+          <span id="speedLabel">Fast</span>
+        </label>
+      </div>
       <datalist id="speedTicks">
         <option value="1"></option>
         <option value="2"></option>
@@ -78,11 +91,6 @@
       </div>
     </div>
 
-    <div class="clickbar">
-      <button id="leftBtn" type="button">Left click</button>
-      <button id="rightBtn" type="button">Right click</button>
-    </div>
-
     <div id="keyboardSheet" class="keyboard-sheet">
       <div id="keysPage" class="key-page"></div>
     </div>
@@ -93,6 +101,6 @@
     </div>
   </section>
 
-  <script src="/app.js?v=keepkb6"></script>
+  <script src="/app.js?v=keepkb8"></script>
 </body>
 </html>

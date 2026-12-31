@@ -24,7 +24,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
-from host_ui import focus_existing_window, run_host_window, show_error
+from host_ui import APP_VERSION, focus_existing_window, run_host_window, show_error
 from qr import to_svg
 from shortcuts import load_shortcuts, save_shortcuts, shortcuts_path
 
@@ -72,7 +72,6 @@ STATIC_FILES = {
     "/favicon-32.png": "favicon-32.png",
     "/favicon-48.png": "favicon-48.png",
     "/icon.png": "icon.png",
-    "/dictation.js": "dictation.js",
 }
 
 # --- Win32 input -----------------------------------------------------------
@@ -780,6 +779,7 @@ class PhonePadState:
     def info(self) -> dict:
         return {
             "app": "PhonePad",
+            "version": APP_VERSION,
             "port": self.port,
             "urls": self.urls,
         }
@@ -1022,7 +1022,7 @@ class PhonePadServer(ThreadingHTTPServer):
 
 
 class PhonePadHandler(BaseHTTPRequestHandler):
-    server_version = "PhonePad/1.0"
+    server_version = f"PhonePad/{APP_VERSION}"
 
     def log_message(self, format: str, *args) -> None:
         if sys.stderr is None:

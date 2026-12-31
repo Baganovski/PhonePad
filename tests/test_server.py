@@ -35,6 +35,7 @@ class PhonePadServerTests(unittest.TestCase):
     def test_info_hides_pin(self) -> None:
         info = server.STATE.info()
         self.assertEqual(info["app"], "PhonePad")
+        self.assertEqual(info["version"], "1.0.0")
         self.assertNotIn("pin", info)
 
     def test_origin_allowed(self) -> None:
@@ -482,7 +483,13 @@ class ConnectScreenTests(unittest.TestCase):
                 window.info_wifi.cget("text"),
                 "Use only on your home Wi-Fi, and close PhonePad when you have finished.",
             )
+            self.assertEqual(window.info_version.cget("text"), "Version 1.0.0")
             self.assertEqual(window.info_license.cget("text"), "MIT License")
+            footer_labels = window.info_footer.pack_slaves()
+            self.assertEqual(footer_labels, [window.info_version, window.info_license])
+            padx = window.info_license.pack_info()["padx"]
+            left_pad = padx[0] if isinstance(padx, tuple) else int(str(padx).split()[0])
+            self.assertEqual(int(left_pad), 32)
         finally:
             window.root.destroy()
 

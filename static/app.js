@@ -6,8 +6,6 @@
   const pinError = document.getElementById("pinError");
   const statusLabel = document.getElementById("statusLabel");
   const trackpad = document.getElementById("trackpad");
-  const leftBtn = document.getElementById("leftBtn");
-  const rightBtn = document.getElementById("rightBtn");
   const keyboardSheet = document.getElementById("keyboardSheet");
   const keysPage = document.getElementById("keysPage");
   const typeInput = document.getElementById("typeInput");
@@ -19,7 +17,9 @@
   const padScrollTrack = document.getElementById("padScrollTrack");
   const sensInput = document.getElementById("sensInput");
   const speedLabel = document.getElementById("speedLabel");
+  const layoutBtn = document.getElementById("layoutBtn");
   const SCROLL_SIDE_KEY = "phonepad-scroll-side";
+  const LAYOUT_KEY = "phonepad-layout";
 
   const TAP_MS = 280;
   const TWO_FINGER_TAP_MS = 360;
@@ -404,6 +404,10 @@
   }
 
   function keepTypeKeyboard() {
+    if (padScreen.classList.contains("pad-only")) {
+      hideTypeKeyboard();
+      return;
+    }
     if (typeKeyboardDismissedByOs()) {
       hideTypeKeyboard();
       return;
@@ -434,6 +438,10 @@
 
   function isSpeedSliderTarget(target) {
     return target === sensInput || (target instanceof Node && sensInput.contains(target));
+  }
+
+  function isLayoutButtonTarget(target) {
+    return target === layoutBtn || (target instanceof Node && layoutBtn.contains(target));
   }
 
   async function requestWakeLock() {
@@ -558,6 +566,63 @@
   sensInput.addEventListener("input", () => {
     applySpeed(sensInput.value);
   });
+
+  let padOnly = false;
+
+  function applyPadLayout(nextPadOnly, persist) {
+    padOnly = Boolean(nextPadOnly);
+    padScreen.classList.toggle("pad-only", padOnly);
+    layoutBtn.setAttribute("aria-pressed", padOnly ? "true" : "false");
+    layoutBtn.setAttribute(
+      "aria-label",
+      padOnly ? "Show shortcuts and type box" : "Show trackpad only"
+    );
+    if (persist) {
+      try {
+        localStorage.setItem(LAYOUT_KEY, padOnly ? "pad" : "full");
+      } catch (_err) {
+        /* Ignore private-mode storage failures. */
+      }
+    }
+    if (padOnly) {
+      hideTypeKeyboard();
+    }
+    if (!padScreen.hidden) {
+      syncViewport();
+      syncPadScrollVisibility();
+      if (!padOnly) {
+        fitAllKeyLabels();
+      }
+    }
+  }
+
+  try {
+    applyPadLayout(localStorage.getItem(LAYOUT_KEY) === "pad", false);
+  } catch (_err) {
+    applyPadLayout(false, false);
+  }
+
+  function swallowLayoutToggle(event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  layoutBtn.addEventListener("pointerdown", (event) => {
+    swallowLayoutToggle(event);
+    beginHoldTypeKeyboard();
+  });
+  layoutBtn.addEventListener("pointerup", (event) => {
+    swallowLayoutToggle(event);
+    applyPadLayout(!padOnly, true);
+    if (!padOnly) {
+      keepTypeKeyboard();
+    }
+  });
+  layoutBtn.addEventListener("pointercancel", (event) => {
+    swallowLayoutToggle(event);
+    keepTypeKeyboard();
+  });
+  layoutBtn.addEventListener("click", swallowLayoutToggle);
   sensInput.addEventListener("pointerdown", () => {
     beginHoldTypeKeyboard();
   });
@@ -851,24 +916,6 @@
   trackpad.addEventListener("pointercancel", endPointer);
   trackpad.addEventListener("lostpointercapture", endPointer);
 
-  function bindHoldButton(element, button) {
-    const down = (event) => {
-      event.preventDefault();
-      element.setPointerCapture(event.pointerId);
-      send({ type: "button", button, action: "down" });
-    };
-    const up = (event) => {
-      event.preventDefault();
-      send({ type: "button", button, action: "up" });
-    };
-    element.addEventListener("pointerdown", down);
-    element.addEventListener("pointerup", up);
-    element.addEventListener("pointercancel", up);
-  }
-
-  bindHoldButton(leftBtn, "left");
-  bindHoldButton(rightBtn, "right");
-
   function bindPadCombo(element, keys) {
     const swallow = (event) => {
       event.preventDefault();
@@ -1069,7 +1116,11 @@
         return;
       }
       beginHoldTypeKeyboard();
-      if (!isTypeFieldTarget(event.target) && !isSpeedSliderTarget(event.target)) {
+      if (
+        !isTypeFieldTarget(event.target) &&
+        !isSpeedSliderTarget(event.target) &&
+        !isLayoutButtonTarget(event.target)
+      ) {
         event.preventDefault();
       }
     },
