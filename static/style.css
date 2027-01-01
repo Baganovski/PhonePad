@@ -104,6 +104,16 @@ button {
   font-size: 32px;
   letter-spacing: 0.4em;
   text-align: center;
+  caret-color: var(--text);
+}
+
+#pinInput:placeholder-shown {
+  caret-color: transparent;
+}
+
+#pinInput::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 button {
